@@ -1,30 +1,6 @@
 @MovieApi_HostAddress = http://localhost:5074
-@MovieId = 1
 
-GET {{MovieApi_HostAddress}}/api/movies?genre=Drama&year=2022
+GET {{MovieApi_HostAddress}}/weatherforecast/
 Accept: application/json
 
 ###
-
-GET {{MovieApi_HostAddress}}/api/movies?actor=Tom+Hanks
-Accept: application/json
-
-###
-
-GET {{MovieApi_HostAddress}}/api/actors
-Accept: application/json
-
-###
-
-GET {{MovieApi_HostAddress}}/api/movies/{{MovieId}}/reviews
-Accept: application/json
-
-###
-
-GET {{MovieApi_HostAddress}}/api/movies/{{MovieId}}?withactors=true
-Accept: application/json
-
-###
-
-GET {{MovieApi_HostAddress}}/api/movies/{{MovieId}}/details
-Accept: application/json

@@ -12,8 +12,11 @@ public class MovieCreateDto
     public int Year { get; set; }
 
     [Required]
-    [StringLength(50)]
-    public string Genre { get; set; } = string.Empty;
+    [MinLength(1, ErrorMessage = "A movie needs at least one genre.")]
+    public List<int> GenreIds { get; set; } = new();
+
+    public int? DirectorId { get; set; }
+    public int? CountryId { get; set; }
 
     [Range(1, 600, ErrorMessage = "Duration must be between 1 and 600 minutes.")]
     public int Duration { get; set; }

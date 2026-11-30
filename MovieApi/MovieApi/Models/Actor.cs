@@ -1,4 +1,4 @@
-﻿namespace MovieApi.Models;
+namespace MovieApi.Models;
 
 public class Actor
 {
@@ -6,6 +6,6 @@ public class Actor
     public string Name { get; set; } = string.Empty;
     public int BirthYear { get; set; }
 
-    // N:M - an actor plays in many movies
-    public ICollection<Movie> Movies { get; set; } = new List<Movie>();
+    // N:M via MovieActor.
+    public ICollection<MovieActor> MovieActors { get; set; } = new List<MovieActor>();
 }

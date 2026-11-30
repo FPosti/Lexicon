@@ -1,5 +1,4 @@
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using MovieApi.DTOs;
 using MovieApi.Models;
@@ -92,40 +91,47 @@ public class ActorsController : ControllerBase
     }
 
     [HttpPost("/api/movies/{movieId}/actors/{actorId}")]
-    public async Task<IActionResult> AddActorToMovie(int movieId, int actorId)
+    public async Task<IActionResult> AddActorToMovie(int movieId, int actorId, [FromQuery] string? role)
     {
-        var movie = await _context.Movies
-            .Include(m => m.Actors)
-            .FirstOrDefaultAsync(m => m.Id == movieId);
+        return await AddMovieActor(movieId, actorId, role ?? "Unknown");
+    }
 
-        if (movie == null)
+    [HttpPost("/api/movies/{movieId}/actors")]
+    public async Task<IActionResult> AddActorToMovieWithRole(int movieId, MovieActorCreateDto dto)
+    {
+        return await AddMovieActor(movieId, dto.ActorId, dto.Role);
+    }
+
+    private async Task<IActionResult> AddMovieActor(int movieId, int actorId, string role)
+    {
+        var movieExists = await _context.Movies.AnyAsync(m => m.Id == movieId);
+        if (!movieExists)
         {
             return NotFound($"Movie with id {movieId} was not found.");
         }
 
-        var actor = await _context.Actors.FindAsync(actorId);
-        if (actor == null)
+        var actorExists = await _context.Actors.AnyAsync(a => a.Id == actorId);
+        if (!actorExists)
         {
             return NotFound($"Actor with id {actorId} was not found.");
         }
 
-        const string duplicateMessage = "The actor is already in this movie.";
-        if (movie.Actors.Any(a => a.Id == actorId))
+        var alreadyInMovie = await _context.MovieActors
+            .AnyAsync(ma => ma.MovieId == movieId && ma.ActorId == actorId);
+        if (alreadyInMovie)
         {
-            return BadRequest(duplicateMessage);
+            return BadRequest("The actor is already in this movie.");
         }
 
-        movie.Actors.Add(actor);
+        var movieActor = new MovieActor
+        {
+            MovieId = movieId,
+            ActorId = actorId,
+            Role = role
+        };
 
-        try
-        {
-            await _context.SaveChangesAsync();
-        }
-        catch (DbUpdateException ex) when (ex.InnerException is SqlException { Number: 2601 or 2627 })
-        {
-            // A concurrent request can add the same join row after the duplicate check.
-            return BadRequest(duplicateMessage);
-        }
+        _context.MovieActors.Add(movieActor);
+        await _context.SaveChangesAsync();
 
         return NoContent();
     }
