@@ -1,6 +1,27 @@
 @MovieApi_HostAddress = http://localhost:5074
 
-GET {{MovieApi_HostAddress}}/weatherforecast/
+### Filter and page the list of movies
+GET {{MovieApi_HostAddress}}/api/movies?genre=drama&page=1&pageSize=2
 Accept: application/json
 
-###
+### Get the seeded documentary and its details
+GET {{MovieApi_HostAddress}}/api/movies/10/details
+Accept: application/json
+
+### Change the documentary title, duration, and budget
+PATCH {{MovieApi_HostAddress}}/api/movies/10
+Content-Type: application/json-patch+json
+
+[
+  { "op": "replace", "path": "/title", "value": "Secrets of the Baltic Sea (Director's Cut)" },
+  { "op": "replace", "path": "/duration", "value": 64 },
+  { "op": "replace", "path": "/details/budget", "value": 950000 }
+]
+
+### Check that the documentary budget limit returns 400
+PATCH {{MovieApi_HostAddress}}/api/movies/10
+Content-Type: application/json-patch+json
+
+[
+  { "op": "replace", "path": "/details/budget", "value": 2000000 }
+]
