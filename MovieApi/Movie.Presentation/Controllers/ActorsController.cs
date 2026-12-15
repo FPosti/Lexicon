@@ -1,9 +1,13 @@
+using Asp.Versioning;
 using Microsoft.AspNetCore.Mvc;
 using Movie.Contracts;
 using Movie.Core.DTOs;
 
 namespace Movie.Presentation.Controllers;
 
+[ApiVersion("1.0")]
+[Route("api/v{version:apiVersion}/actors")]
+// Den gamla adressen utan version finns kvar så att befintliga klienter fortsätter att fungera (v1).
 [Route("api/actors")]
 [ApiController]
 public class ActorsController : ControllerBase
@@ -41,6 +45,7 @@ public class ActorsController : ControllerBase
     }
 
     // Skådespelarens id finns i sökvägen och rollen kan skickas som ?role=Hero.
+    [HttpPost("/api/v{version:apiVersion}/movies/{movieId}/actors/{actorId}")]
     [HttpPost("/api/movies/{movieId}/actors/{actorId}")]
     public async Task<IActionResult> AddActorToMovie(int movieId, int actorId, [FromQuery] string? role)
     {
@@ -49,6 +54,7 @@ public class ActorsController : ControllerBase
     }
 
     // Samma tjänst används när klienten skickar actorId och role i JSON-kroppen.
+    [HttpPost("/api/v{version:apiVersion}/movies/{movieId}/actors")]
     [HttpPost("/api/movies/{movieId}/actors")]
     public async Task<IActionResult> AddActorToMovieWithRole(int movieId, MovieActorCreateDto dto)
     {
