@@ -1,9 +1,13 @@
+using Asp.Versioning;
 using Microsoft.AspNetCore.Mvc;
 using Movie.Contracts;
 using Movie.Core.DTOs.Reports;
 
 namespace Movie.Presentation.Controllers;
 
+[ApiVersion("1.0")]
+[Route("api/v{version:apiVersion}/reports")]
+// Den gamla adressen utan version finns kvar så att befintliga klienter fortsätter att fungera (v1).
 [Route("api/reports")]
 [ApiController]
 public class ReportsController : ControllerBase

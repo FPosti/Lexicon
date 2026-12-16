@@ -1,3 +1,4 @@
+using Asp.Versioning;
 using Microsoft.EntityFrameworkCore;
 using Movie.Contracts;
 using Movie.Core.DomainContracts;
@@ -32,7 +33,24 @@ builder.Services.AddControllers(options =>
 
 builder.Services.AddProblemDetails();
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
-builder.Services.AddOpenApi();
+// API-versionering: versionen läses från URL:en, till exempel /api/v1/movies.
+builder.Services.AddApiVersioning(options =>
+    {
+        options.DefaultApiVersion = new ApiVersion(1, 0);
+        // Anrop utan version (till exempel /api/movies) behandlas som v1.
+        options.AssumeDefaultVersionWhenUnspecified = true;
+        // Svaret får headers som api-supported-versions.
+        options.ReportApiVersions = true;
+    })
+    .AddMvc()
+    // ApiExplorer grupperar endpoints per version (v1, v2) så att varje version får ett eget OpenAPI-dokument.
+    .AddApiExplorer(options =>
+    {
+        options.GroupNameFormat = "'v'VVV";
+        options.SubstituteApiVersionInUrl = true;
+    })
+    // Registrerar OpenAPI så att varje API-version beskrivs i ett eget dokument.
+    .AddOpenApi();
 
 var app = builder.Build();
 
@@ -42,10 +60,18 @@ app.UseExceptionHandler();
 if (app.Environment.IsDevelopment())
 {
     // I utvecklingsläget publiceras API-beskrivningen och databasen får exempeldata.
-    app.MapOpenApi();
+    // Ett OpenAPI-dokument per version: /openapi/v1.json, /openapi/v2.json och så vidare.
+    app.MapOpenApi().WithDocumentPerVersion();
 
-    // Swagger UI på /swagger, som läser den inbyggda API-beskrivningen.
-    app.UseSwaggerUI(options => options.SwaggerEndpoint("/openapi/v1.json", "MovieApi v1"));
+    // Swagger UI på /swagger. Listan byggs från de versioner som finns,
+    // så en ny version dyker upp i rullistan utan att den här koden behöver ändras.
+    app.UseSwaggerUI(options =>
+    {
+        foreach (var description in app.DescribeApiVersions())
+        {
+            options.SwaggerEndpoint($"/openapi/{description.GroupName}.json", $"MovieApi {description.GroupName}");
+        }
+    });
 
     await app.SeedDataAsync();
 }

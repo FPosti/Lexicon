@@ -1,3 +1,7 @@
 .vs/
 **/bin/
 **/obj/
+
+# Guider och uppgiftsfiler ska inte finnas på GitHub (de finns bara lokalt).
+MovieApi/Uppgift/
+*.pdf
