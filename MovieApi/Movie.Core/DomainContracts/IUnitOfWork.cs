@@ -11,6 +11,7 @@ public interface IUnitOfWork
     ICountryRepository Countries { get; }
     IReportRepository Reports { get; }
     Task CompleteAsync();
+    // Operationen kan köras flera gånger om databasen avbryter den. Den får därför bara ändra data i databasen.
     Task ExecuteSerializableAsync(Func<Task> operation);
     Task<T> ExecuteSerializableAsync<T>(Func<Task<T>> operation);
 }

@@ -5,3 +5,7 @@
 # Guider och uppgiftsfiler ska inte finnas på GitHub (de finns bara lokalt).
 MovieApi/Uppgift/
 *.pdf
+
+# Dokumentationswebbplatsen skapas av DocFX (docfx docfx.json)
+MovieApi/_site/
+MovieApi/api/

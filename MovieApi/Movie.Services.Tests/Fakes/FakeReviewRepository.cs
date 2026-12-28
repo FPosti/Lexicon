@@ -29,6 +29,13 @@ internal sealed class FakeReviewRepository : IReviewRepository
         Reviews.Remove(review);
     }
 
+    public Task<ILookup<int, int>> GetRatingsByMovieAsync(IReadOnlyCollection<int> movieIds)
+    {
+        return Task.FromResult(Reviews
+            .Where(r => movieIds.Contains(r.MovieId))
+            .ToLookup(r => r.MovieId, r => r.Rating));
+    }
+
     public Task<(IEnumerable<Review> Items, int TotalItems)> GetForMovieAsync(int movieId, PagingParameters paging)
         => throw new NotSupportedException();
 }

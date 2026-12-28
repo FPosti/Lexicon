@@ -1,0 +1,5 @@
+# Migreringarna skapas av EF Core och behöver ingen dokumentation.
+apiRules:
+  - exclude:
+      uidRegex: ^Movie\.Data\.Migrations
+      type: Namespace

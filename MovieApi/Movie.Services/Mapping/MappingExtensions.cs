@@ -1,4 +1,5 @@
 using Movie.Core.DTOs;
+using Movie.Core.DTOs.Mobile;
 using Movie.Core.Entities;
 
 namespace Movie.Services.Mapping;
@@ -36,6 +37,40 @@ public static class MappingExtensions
             Language = movie.MovieDetails?.Language ?? string.Empty,
             Budget = movie.MovieDetails?.Budget ?? 0,
             Reviews = movie.Reviews.Select(r => r.ToReviewDto()).ToList(),
+            Actors = movie.MovieActors.Select(ma => ma.Actor.ToActorDto()).ToList()
+        };
+    }
+
+    public static MobileMovieCardDto ToMobileMovieCardDto(this VideoMovie movie, double? averageRating, int reviewCount)
+    {
+        return new MobileMovieCardDto
+        {
+            Id = movie.Id,
+            Title = movie.Title,
+            Year = movie.Year,
+            Genre = movie.Genre.Name,
+            AverageRating = averageRating,
+            ReviewCount = reviewCount
+        };
+    }
+
+    public static MobileMovieDto ToMobileMovieDto(this VideoMovie movie, double? averageRating, IEnumerable<Review> latestReviews)
+    {
+        return new MobileMovieDto
+        {
+            Id = movie.Id,
+            Title = movie.Title,
+            Year = movie.Year,
+            Duration = movie.Duration,
+            Genre = movie.Genre.Name,
+            Director = movie.Director?.Name,
+            Country = movie.Country?.Name,
+            Synopsis = movie.MovieDetails?.Synopsis ?? string.Empty,
+            Language = movie.MovieDetails?.Language ?? string.Empty,
+            Budget = movie.MovieDetails?.Budget ?? 0,
+            AverageRating = averageRating,
+            ReviewCount = movie.Reviews.Count,
+            LatestReviews = latestReviews.Select(r => r.ToReviewDto()).ToList(),
             Actors = movie.MovieActors.Select(ma => ma.Actor.ToActorDto()).ToList()
         };
     }

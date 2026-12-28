@@ -45,9 +45,12 @@ internal sealed class FakeMovieRepository : IMovieRepository
         Movies.Remove(movie);
     }
 
-    // Testerna i projektet använder de enskilda filmerna i listan.
+    // Delar upp listan i sidor men stöder inte filtren (genre, år och skådespelare).
     public Task<(IEnumerable<VideoMovie> Items, int TotalItems)> GetAllAsync(MovieQueryParameters parameters)
-        => throw new NotSupportedException();
+    {
+        var items = Movies.Skip((parameters.Page - 1) * parameters.PageSize).Take(parameters.PageSize);
+        return Task.FromResult((items, Movies.Count));
+    }
 
     public Task<List<VideoMovie>> GetOldMoviesWithTooManyReviewsAsync(int lastOldYear, int maxReviews)
         => throw new NotSupportedException();

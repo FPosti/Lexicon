@@ -11,4 +11,7 @@ public interface IReviewRepository
     void Remove(Review review);
 
     Task<int> CountForMovieAsync(int movieId);
+
+    // Betygen grupperade per film. En film utan recensioner ger en tom grupp.
+    Task<ILookup<int, int>> GetRatingsByMovieAsync(IReadOnlyCollection<int> movieIds);
 }

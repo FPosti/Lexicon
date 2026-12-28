@@ -1,15 +1,32 @@
-@MovieApi_HostAddress = http://localhost:5074
+# For the https launch profile. With the http profile, use http://localhost:5074 instead.
+@MovieApi_HostAddress = https://localhost:7297
+# Paste the token from the login request here. Do not commit it.
+@Token = paste-token-here
+
+### Log in as admin (the password is in your user secrets)
+POST {{MovieApi_HostAddress}}/api/v1/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin",
+  "password": "your-admin-password"
+}
+
+### Check that the token works
+GET {{MovieApi_HostAddress}}/api/v1/securedata
+Authorization: Bearer {{Token}}
 
 ### Filter and page the list of movies
-GET {{MovieApi_HostAddress}}/api/movies?genre=drama&page=1&pageSize=2
+GET {{MovieApi_HostAddress}}/api/v1/movies?genre=drama&page=1&pageSize=2
 Accept: application/json
 
 ### Get the seeded documentary and its details
-GET {{MovieApi_HostAddress}}/api/movies/10/details
+GET {{MovieApi_HostAddress}}/api/v1/movies/10/details
 Accept: application/json
 
 ### Change the documentary title, duration, and budget
-PATCH {{MovieApi_HostAddress}}/api/movies/10
+PATCH {{MovieApi_HostAddress}}/api/v1/movies/10
+Authorization: Bearer {{Token}}
 Content-Type: application/json-patch+json
 
 [
@@ -19,7 +36,8 @@ Content-Type: application/json-patch+json
 ]
 
 ### Check that the documentary budget limit returns 400
-PATCH {{MovieApi_HostAddress}}/api/movies/10
+PATCH {{MovieApi_HostAddress}}/api/v1/movies/10
+Authorization: Bearer {{Token}}
 Content-Type: application/json-patch+json
 
 [

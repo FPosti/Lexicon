@@ -1,9 +1,13 @@
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Movie.Core.Entities;
+using Movie.Data.Identity;
 
 namespace Movie.Data;
 
-public class MovieApiContext(DbContextOptions<MovieApiContext> options) : DbContext(options)
+// IdentityDbContext lägger till tabellerna för användare och roller (AspNetUsers, AspNetRoles och så vidare).
+public class MovieApiContext(DbContextOptions<MovieApiContext> options)
+    : IdentityDbContext<ApplicationUser, ApplicationRole, string>(options)
 {
     // Via DbSet kan EF Core läsa och skriva poster i databasen.
     public DbSet<VideoMovie> Movies { get; set; } = default!;
