@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parkeringsgarage: live-karta över lediga platser | SmartParking</title>
+    <meta name="description" content="Parkeringsgarage med live-karta från SmartParking AB. Se vilka parkeringsrutor på garageplan A som är lediga eller upptagna och läs om priser och regler.">
+    <link rel="stylesheet" href="övning3.css">
+</head>
+<body>
+
+    <header id="header-section">
+        <h1 class="logo">SmartParking Live</h1>
+        <nav class="menu-links" aria-label="Huvudmeny">
+            <a href="#karta">Karta</a>
+            <a href="#info">Info</a>
+        </nav>
+    </header>
+
+    <main id="content-area">
+
+        <section id="karta" class="garage-container" aria-labelledby="karta-rubrik">
+            <h2 id="karta-rubrik">Live-vy: Garageplan A</h2>
+            <p>Klicka på en ruta för att se detaljer.</p>
+
+            <div class="floor-layout">
+                <button type="button" class="spot" aria-label="Parkeringsruta 1: Upptagen">
+                    <span aria-hidden="true">🚗</span>
+                </button>
+                <button type="button" class="spot" aria-label="Parkeringsruta 2: Upptagen">
+                    <span aria-hidden="true">🚗</span>
+                </button>
+                <button type="button" class="spot" aria-label="Parkeringsruta 3: Ledig"></button>
+                <button type="button" class="spot" aria-label="Parkeringsruta 4: Upptagen">
+                    <span aria-hidden="true">🚗</span>
+                </button>
+            </div>
+        </section>
+
+        <section id="info" class="info-sidebar" aria-labelledby="info-rubrik">
+            <h2 id="info-rubrik">Priser och Regler</h2>
+            <p>Standardtaxa: 20kr/h. Orangea streckade linjer visar zongränsen.</p>
+        </section>
+
+    </main>
+
+    <footer id="footer-area">
+        <p>© 2026 SmartParking AB</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,52 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    background-color: #0f172a;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* Krav 1: max 800px bred och centrerad på skärmen */
+.garage-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+h1 {
+    margin: 0 0 16px;
+    color: #38bdf8;
+    font-size: 24px;
+    text-align: center;
+}
+
+.garage-floor {
+    display: flex;
+    flex-direction: row;     /* Krav 2: platserna ligger bredvid varandra */
+    flex-wrap: wrap;         /* Krav 3: spiller över till en ny rad */
+    gap: 12px;               /* Krav 4: jämnt avstånd mellan rutorna */
+    justify-content: center;
+    padding: 16px;
+    background-color: #1e293b;
+    border: 2px solid #475569;
+    border-radius: 10px;
+}
+
+.parking-spot {
+    /* Krav 5: bilen centreras vågrätt och lodrätt */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 160px;
+    height: 80px;
+    background-color: #334155;
+    border: 2px dashed #f59e0b;
+    border-radius: 6px;
+}
+
+.car {
+    font-size: 40px;
+    line-height: 1;
+}
